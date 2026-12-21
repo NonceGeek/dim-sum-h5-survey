@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>内容精选 · 荔湾历史建筑文化信息征集</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="/#surveyForm" class="site-nav-link">填写问卷</a>
+      <a href="/featured.html" class="site-nav-link is-active" aria-current="page">内容精选</a>
+    </nav>
+  </header>
+  <div class="container">
+    <header class="survey-header">
+      <p class="host">广州大学荔湾研究院 & DimSum AI Labs 主办</p>
+      <h1>内容精选</h1>
+      <p class="subtitle">
+        这里将展示荔湾历史建筑文化信息征集中入选的优秀照片与故事线索。
+      </p>
+      <div class="admin-entry">
+        <button type="button" class="admin-entry-btn" id="adminLoginBtn">我是管理员</button>
+        <div class="admin-status" id="adminStatus" hidden>
+          <span>管理员已登录</span>
+          <button type="button" class="admin-add-btn" id="adminAddFeaturedBtn">添加精选照片</button>
+          <button type="button" class="admin-logout-btn" id="adminLogoutBtn">退出</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="glass-strip" aria-hidden="true">
+      <i class="p-g"></i><i class="p-r"></i><i class="p-a"></i><i class="p-b"></i>
+      <i class="p-g"></i><i class="p-a"></i><i class="p-r"></i><i class="p-b"></i>
+      <i class="p-g"></i><i class="p-a"></i>
+    </div>
+
+    <section class="info-sec">
+      <div class="sec-h"><i></i><h2>精选作品</h2></div>
+      <p class="featured-empty" id="featuredEmpty">精选内容即将上线，敬请关注。</p>
+      <div class="featured-list" id="featuredList"></div>
+    </section>
+  </div>
+
+  <div class="example-modal" id="adminModal" hidden aria-hidden="true">
+    <div class="example-modal-backdrop" data-close-admin tabindex="-1"></div>
+    <div class="example-modal-panel admin-modal-panel" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="example-modal-head">
+        <h2 id="adminModalTitle" class="example-modal-title">管理员登录</h2>
+        <button type="button" class="example-modal-close" id="adminModalClose" aria-label="关闭">×</button>
+      </div>
+      <div class="example-modal-body">
+        <form id="adminLoginForm" class="admin-login-form" novalidate>
+          <label class="form-label required" for="adminPassword">请输入管理员密码</label>
+          <input
+            type="password"
+            id="adminPassword"
+            name="adminPassword"
+            class="form-input"
+            autocomplete="current-password"
+            placeholder="请输入密码"
+          />
+          <p class="error-msg" id="adminPasswordError" data-field="adminPassword"></p>
+          <button type="submit" class="submit-btn" id="adminLoginSubmit">确认</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-modal" id="featuredAddModal" hidden aria-hidden="true">
+    <div class="example-modal-backdrop" data-close-featured-add tabindex="-1"></div>
+    <div class="example-modal-panel admin-modal-panel" role="dialog" aria-modal="true" aria-labelledby="featuredAddTitle">
+      <div class="example-modal-head">
+        <h2 id="featuredAddTitle" class="example-modal-title">添加精选照片</h2>
+        <button type="button" class="example-modal-close" id="featuredAddClose" aria-label="关闭">×</button>
+      </div>
+      <div class="example-modal-body">
+        <form id="featuredAddForm" class="admin-login-form featured-add-form" novalidate>
+          <label class="form-label required">精选照片</label>
+          <label class="ptile featured-add-tile" id="featuredAddTile">
+            <input type="file" id="featuredAddFile" accept="image/jpeg,image/jpg,image/png,image/webp" class="photo-input" />
+            <span class="ptile-inner">
+              <span class="plus">＋</span>
+              <span class="ptile-label">点击上传</span>
+            </span>
+          </label>
+          <p class="error-msg" id="featuredAddFileError"></p>
+
+          <label class="form-label" for="featuredAddTitleInput">标题</label>
+          <input
+            type="text"
+            id="featuredAddTitleInput"
+            class="form-input"
+            maxlength="80"
+            placeholder="选填，例如 宝华路骑楼"
+          />
+
+          <label class="form-label" for="featuredAddStory">故事线索</label>
+          <textarea
+            id="featuredAddStory"
+            class="form-input form-textarea"
+            maxlength="500"
+            placeholder="选填，这张照片相关的故事"
+          ></textarea>
+          <p class="error-msg" id="featuredAddError"></p>
+          <button type="submit" class="submit-btn" id="featuredAddSubmit">发布精选</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-modal" id="featuredDetailModal" hidden aria-hidden="true">
+    <div class="example-modal-backdrop" data-close-featured-detail tabindex="-1"></div>
+    <div class="example-modal-panel" role="dialog" aria-modal="true" aria-labelledby="featuredDetailTitle">
+      <div class="example-modal-head">
+        <h2 id="featuredDetailTitle" class="example-modal-title">精选详情</h2>
+        <button type="button" class="example-modal-close" id="featuredDetailClose" aria-label="关闭">×</button>
+      </div>
+      <div class="example-modal-body">
+        <img id="featuredDetailImg" class="example-modal-img" src="" alt="" />
+        <h3 id="featuredDetailName" class="featured-detail-name"></h3>
+        <p id="featuredDetailStory" class="featured-detail-story"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <a href="/privacy.html">隐私条款</a>
+    <a
+      href="https://beian.miit.gov.cn/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >苏ICP备2025170597号</a>
+  </footer>
+
+  <script type="module" src="/src/featured.js"></script>
+</body>
+</html>
