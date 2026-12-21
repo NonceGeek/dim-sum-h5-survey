@@ -228,6 +228,7 @@ body {
 }
 
 .admin-entry-btn[hidden],
+.admin-add-btn[hidden],
 .admin-status[hidden] {
   display: none;
 }
