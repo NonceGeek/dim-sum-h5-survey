@@ -136,11 +136,23 @@ body {
   color: var(--ink);
 }
 
+.featured-detail-author {
+  margin: 0 2px 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+.featured-detail-author[hidden] {
+  display: none;
+}
+
 .featured-detail-story {
   margin: 0 2px 4px;
   font-size: 16px;
   line-height: 1.75;
   color: var(--ink2);
+  white-space: pre-wrap;
 }
 
 #featuredDetailModal .example-modal-img {

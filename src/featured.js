@@ -9,14 +9,95 @@ const ADMIN_HASH = String(import.meta.env.VITE_ADMIN_PASSWORD_SHA256 || "")
 const PHOTO_BUCKET = "liwan-photo";
 const FEATURED_EVENT_ID = "liwan_featured";
 const FEATURED_MAX = 9;
-const SAMPLE_FEATURED = [1, 2, 3, 4].map((n) => ({
-  id: `sample-${n}`,
-  content: {
-    title: `示例 ${n}`,
-    story: "荔湾历史建筑示例照片。",
-    photoUrl: `https://dimsum-utils.oss-cn-guangzhou.aliyuncs.com/building-pics/${n}.jpg`,
+const SAMPLE_FEATURED = [
+  {
+    id: "awesome-1",
+    content: {
+      title: "恩宁路8号骑楼",
+      author: "周宗宁",
+      story:
+        "捕捉恩宁路8号骑楼正立面的经典气韵。画面以平正的视角展现其繁复精致的立面装饰，后期强化了画面的清晰度与质感反差。从精美的山花雕饰到通透的窗棂，细节处尽显中西合璧的岭南建筑精髓，力图还原历史建筑在今日阳光下的从容与生机。",
+      photoUrl: "/awesome-pics/1.jpg",
+    },
   },
-}));
+  {
+    id: "awesome-2",
+    content: {
+      title: "多宝路238号",
+      author: "何欣",
+      story:
+        "多宝路238号是一处具有民国时期风貌的传统建筑，见证了西关地区近代居住文化的发展。建筑以青灰色砖墙为主，整体布局简洁规整，深色木质门窗、带有几何装饰的窗框以及通透的阳台栏杆，展现出岭南建筑朴实而细腻的审美特点。建筑在传统广府居住形式中融入近代装饰元素，体现了广东人务实、开放、兼容并蓄的生活态度。",
+      photoUrl: "/awesome-pics/2.jpg",
+    },
+  },
+  {
+    id: "awesome-3",
+    content: {
+      title: "恩宁路13号转角骑楼",
+      author: "黄思宁、郑晓彤、邓丽群",
+      story:
+        "恩宁路13号是恩宁路骑楼街转角处的西关建筑代表。三层青砖立面配圆弧转角，铁艺阳台与蓝底满洲窗相映成趣，楼顶弯月雕塑极具辨识度。底层骑楼柱廊下开凉茶糖水铺，楼上设西关旧物微博物馆，百年老街的中西合璧风貌与市井烟火在此交融。",
+      photoUrl: "/awesome-pics/3.jpg",
+    },
+  },
+  {
+    id: "awesome-4",
+    content: {
+      title: "恩宁路140号骑楼",
+      author: "黄思宁、郑晓彤、邓丽群",
+      story:
+        "这是广州恩宁路140号西关骑楼，是中西交融的近代岭南建筑。干净洁白的外立面，装饰着精致的欧式卷草浮雕、科林斯柱头与拱形花窗，优雅复古。它延续骑楼下商上居的传统格局，旧建筑经过活化修缮，古韵犹存，静静诉说着西关老城的历史风情。",
+      photoUrl: "/awesome-pics/4.jpg",
+    },
+  },
+  {
+    id: "awesome-5",
+    content: {
+      title: "泮塘五约外街门楼",
+      author: "黄诗涵",
+      story: "荔湾区昌华街道泮塘路泮塘五约外街84号旁。",
+      photoUrl: "/awesome-pics/5.jpg",
+    },
+  },
+  {
+    id: "awesome-6",
+    content: {
+      title: "泮塘五约直街118号民居",
+      author: "黄诗涵",
+      story:
+        "泮塘五约直街118号民居，静卧在荔湾湖旁的西关老巷之中。青砖墙面浸染岁月，暖阳落在石阶上，门神色彩鲜活依旧。本组照片记录民居正、侧立面，琉璃宝瓶栏杆、门楣山水彩绘相映成趣，处处藏着老广州的市井暖意，留住岭南民居沉淀下来的生活诗意。",
+      photoUrl: "/awesome-pics/6.jpg",
+    },
+  },
+  {
+    id: "awesome-7",
+    content: {
+      title: "建筑群",
+      author: "吴思睿、叶康馨",
+      story: "",
+      photoUrl: "/awesome-pics/7.jpg",
+    },
+  },
+  {
+    id: "awesome-8",
+    content: {
+      title: "下九路102号",
+      author: "吴思睿、叶康馨",
+      story: "",
+      photoUrl: "/awesome-pics/8.jpg",
+    },
+  },
+  {
+    id: "awesome-9",
+    content: {
+      title: "珠玑路161-163-165号",
+      author: "范家辉、赖韵蓉",
+      story:
+        "珠玑路原名珠巷，喺清代系广州银钱业嘅核心地带。银行会馆（相当于当时嘅银行同业公会）喺康熙十四年（1675年）已经设喺呢度，见证住十三行贸易下面庞大嘅白银流动。\n“珠巷买屐”嘅市井记忆：喺成为金融中心之前或者同时，呢度亦曾经系木屐嘅集中销售地，有“屐店林立”嘅景象，系老西关一份独特嘅市井生活记忆。",
+      photoUrl: "/awesome-pics/9.jpg",
+    },
+  },
+];
 
 const loginBtn = document.getElementById("adminLoginBtn");
 const logoutBtn = document.getElementById("adminLogoutBtn");
@@ -46,6 +127,7 @@ const detailCloseBtn = document.getElementById("featuredDetailClose");
 const detailImg = document.getElementById("featuredDetailImg");
 const detailTitle = document.getElementById("featuredDetailTitle");
 const detailName = document.getElementById("featuredDetailName");
+const detailAuthor = document.getElementById("featuredDetailAuthor");
 const detailStory = document.getElementById("featuredDetailStory");
 
 let lastFocus = null;
@@ -201,6 +283,10 @@ function openDetailModal(item) {
   detailLastFocus = document.activeElement;
   if (detailTitle) detailTitle.textContent = "精选详情";
   if (detailName) detailName.textContent = content.title || "精选照片";
+  if (detailAuthor) {
+    detailAuthor.textContent = content.author ? `作者：${content.author}` : "";
+    detailAuthor.hidden = !content.author;
+  }
   if (detailStory) {
     detailStory.textContent = content.story || "暂无故事线索。";
   }
@@ -291,7 +377,7 @@ addModal?.querySelectorAll("[data-close-featured-add]").forEach((el) => {
   el.addEventListener("click", closeAddModal);
 });
 
-detailCloseBtn?.addEventListener("click", closeDetailModal);
+detailCloseBtn?.addEventListener("click", () => closeDetailModal());
 detailModal?.querySelectorAll("[data-close-featured-detail]").forEach((el) => {
   el.addEventListener("click", () => closeDetailModal(true));
 });
