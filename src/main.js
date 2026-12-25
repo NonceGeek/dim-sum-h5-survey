@@ -22,6 +22,8 @@ const PHOTO_EMPTY_REQUIRED =
   '<span class="plus">＋</span><span class="ptile-label">点击上传<br />必传</span>';
 const PHOTO_EMPTY_OPTIONAL =
   '<span class="plus">＋</span><span class="ptile-label">点击上传<br />选填</span>';
+const PHOTO_MAX_BYTES = 20 * 1024 * 1024;
+const PHOTO_SIZE_HINT = "单张照片最大 20 MB。超过时，请先压缩图片大小。";
 
 const form = document.getElementById("surveyForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -294,9 +296,20 @@ function bindPhotoBlock(block) {
     clearPhotoPreview(tile);
     const inner = tile.querySelector(".ptile-inner");
     const isFirst = getPhotoBlocks()[0] === block;
+    const sizeError = block.querySelector(".photo-size-error");
+    const file = fileInput.files?.[0];
 
-    if (fileInput.files && fileInput.files[0]) {
-      const url = URL.createObjectURL(fileInput.files[0]);
+    if (file && file.size > PHOTO_MAX_BYTES) {
+      fileInput.value = "";
+      tile.classList.remove("filled");
+      inner.innerHTML = isFirst ? PHOTO_EMPTY_REQUIRED : PHOTO_EMPTY_OPTIONAL;
+      if (sizeError) sizeError.textContent = PHOTO_SIZE_HINT;
+      return;
+    }
+
+    if (sizeError) sizeError.textContent = "";
+    if (file) {
+      const url = URL.createObjectURL(file);
       tile.dataset.previewUrl = url;
       tile.classList.add("filled");
       inner.innerHTML = `<img class="ptile-thumb" src="${url}" alt="预览" />`;
@@ -450,6 +463,9 @@ function validate(data) {
   if (!first?.file) errors.photos = "请上传照片 1";
 
   data.photoEntries.forEach((entry) => {
+    if (entry.file && entry.file.size > PHOTO_MAX_BYTES) {
+      errors.photos = PHOTO_SIZE_HINT;
+    }
     if (entry.file && !entry.story) {
       errors[`story${entry.index}`] = `请填写照片 ${entry.index} 的故事线索`;
     }

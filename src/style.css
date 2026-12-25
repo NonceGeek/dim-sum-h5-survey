@@ -756,9 +756,18 @@ body {
   transform: translateY(1px);
 }
 
+.photo-size-hint {
+  margin: 0 0 12px;
+}
+
 .photo-block .ptile {
   width: 120px;
   margin-bottom: 14px;
+}
+
+.photo-size-error {
+  display: block;
+  margin: -6px 0 12px;
 }
 
 .photo-content-wrap {
